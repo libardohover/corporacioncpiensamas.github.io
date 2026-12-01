@@ -4,6 +4,8 @@ Sitio de la **Corporación Étnica Educativa de Pensamiento Creativo — CPIENSA
 
 Versión publicada: contenido aprobado por CPIENSA+ en la revisión institucional del 18 de noviembre de 2026 (v7).
 
+Sitio en línea: https://libardohover.github.io/corporacioncpiensamas.github.io/
+
 ## Cómo se publica
 
 GitHub Pages sirve el sitio desde la rama `main` (carpeta raíz). Cada cambio que se sube a `main` se publica en uno o dos minutos.
@@ -14,17 +16,13 @@ GitHub Pages sirve el sitio desde la rama `main` (carpeta raíz). Cada cambio qu
 |---|---|
 | `index.html` | Todo el sitio: páginas, textos, estilos y código |
 | `img/` | Fotografías autorizadas (cada una en un archivo `.svg` que contiene la imagen) |
-| `videos/` | Archivos MP4 de la página Videos (ver abajo) |
 | `.nojekyll` | Indica a GitHub Pages que publique los archivos tal cual |
 
-## Subir los videos
+GitHub no descomprime archivos `.zip`: suba siempre las carpetas ya descomprimidas.
 
-La página Videos busca estos archivos. Mientras no estén, muestra «Video en preparación» y la transcripción.
+## Videos
 
-- `videos/volviendo-por-el-camino.mp4`
-- `videos/colores-de-nuestra-herencia.mp4`
-
-En GitHub: **Add file → Upload files**, arrastrar los MP4 dentro de una carpeta `videos/` y confirmar. GitHub acepta archivos de hasta 100 MB por esa vía.
+Desde el navegador, GitHub solo acepta archivos de hasta 25 MB. Los videos del sitio son más pesados, así que se publican en YouTube y la página Videos los muestra con su transcripción. Mientras no estén, la página muestra «Video en preparación».
 
 ## Contacto
 
