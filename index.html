@@ -152,6 +152,7 @@ footer li{margin:.3rem 0}
 .preview a{color:#ffc999}
 .galeria .foto img{aspect-ratio:4/3;object-fit:cover}
 .video-lista{list-style:none;padding:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.video-yt{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}.video-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-lista video{width:100%;border-radius:var(--r);background:#000;display:block}
 input[type=file]{font:inherit;padding:.5rem;border:2px dashed #8a8485;border-radius:8px;width:100%;background:var(--crema)}
 .barra-progreso{height:.8rem;background:#e9e6e5;border-radius:999px;overflow:hidden;margin:.4rem 0 1rem}
@@ -546,7 +547,7 @@ V['videos'] = () => ({titulo:'Videos', html:`<div class="wrap sec"><h1 tabindex=
   <div id="videos-publicados"><p>Cargando videos…</p></div>
   <div id="videos-admin"></div></div>`, init(){ pintarVideos(); }});
 function tarjetaVideo(v, admin){
-  if(v.publico) return `<li class="card acento"><video controls preload="metadata" playsinline data-pub src="videos/${esc(v.slug)}.mp4" aria-describedby="vd-${esc(v._id)}"></video>
+  if(v.publico) return `<li class="card acento">${/^[A-Za-z0-9_-]{6,20}$/.test(v.youtube||'') ? `<div class="video-yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0" title="Video: ${esc(v.titulo)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : `<div class="foto-pend"><p style="margin:0">Video en preparación. Mientras tanto puedes leer su transcripción.</p></div>`}
    <ul class="chips"><li class="chip">${esc(proyTitulo(v.proyecto))}</li></ul><h3>${esc(v.titulo)}</h3><p id="vd-${esc(v._id)}">${esc(v.descripcion||'')}</p><p style="font-size:.9rem">Créditos: ${esc(v.creditos||'CPIENSA+')}</p>
    <details><summary>Leer la transcripción</summary><p style="white-space:pre-line">${esc(v.transcripcion||'')}</p></details></li>`;
   if(v.copia) return `<li class="card acento"><div class="foto-pend"><p style="margin:0">El archivo de este video (${esc(v.archivo||'MP4')}) no viaja en esta copia sin conexión. Se reproduce en el sitio publicado.</p></div>
@@ -658,7 +659,9 @@ async function accionVideo(e){
   }catch(x){ b.disabled=false; }
 }
 async function iniciarVideos(){
-  if(PUBLICO){ VID.lista=(D.videos||[]).map((v,i)=>({...v,_id:'pub'+i,estado:'publicado',publico:true})); VID.listo=true; pintarVideos(); return; }
+  if(PUBLICO){
+    let enlaces={}; try{ const r=await fetch('videos.json',{cache:'no-cache'}); if(r.ok) enlaces=await r.json(); }catch(e){}
+    VID.lista=(D.videos||[]).map((v,i)=>({...v,youtube:(enlaces[v.slug]||'').trim(),_id:'pub'+i,estado:'publicado',publico:true})); VID.listo=true; pintarVideos(); return; }
   if(COPIA){ VID.lista=(D.videos||[]).map((v,i)=>({...v,_id:'copia'+i,estado:'publicado',copia:true})); VID.listo=true; pintarVideos(); return; }
   if(!window.claude || typeof window.claude.use!=='function'){ VID.error='Los videos se cargan en el enlace de la vista previa publicada en Claude.'; pintarVideos(); return; }
   const db=await window.claude.use('db'); if(!db){ VID.error='Inicia sesión en Claude para ver los videos.'; pintarVideos(); return; }
